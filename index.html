@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuki Tanaka — Designer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream: #FFF8F0;
+      --warm: #FF6B4A;
+      --warm2: #FFB347;
+      --sage: #7BAF8E;
+      --navy: #1A1A2E;
+      --text: #2D2D2D;
+      --muted: #888;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      position: sticky;
+      top: 0;
+      background: rgba(255,248,240,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--navy); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--warm); }
+    .nav-cta {
+      background: var(--warm); color: #fff; padding: 8px 20px;
+      border-radius: 40px; font-size: 14px; font-weight: 500;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,74,0.35); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 40px; padding: 6px 16px;
+      font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 28px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--sage); display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+    h1 {
+      font-family: 'Fraunces', serif; font-size: 60px;
+      line-height: 1.08; font-weight: 300; color: var(--navy); margin-bottom: 24px;
+    }
+    h1 em { font-style: italic; color: var(--warm); }
+    .hero-desc { font-size: 16px; line-height: 1.75; color: var(--muted); max-width: 420px; margin-bottom: 40px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--navy); color: #fff; padding: 13px 30px;
+      border-radius: 40px; font-size: 14px; font-weight: 500;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,26,46,0.25); }
+    .btn-secondary {
+      background: transparent; color: var(--navy); padding: 13px 30px;
+      border-radius: 40px; font-size: 14px; font-weight: 500;
+      border: 1.5px solid rgba(26,26,46,0.2); text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: var(--navy); background: rgba(26,26,46,0.04); }
+
+    /* ── Hero Visual ── */
+    .hero-visual { position: relative; }
+    .photo-card {
+      background: #fff; border-radius: 24px; padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+    .photo-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #FFE8DC 0%, #FFD4B8 50%, #FFBB94 100%);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 72px; margin-bottom: 16px;
+    }
+    .photo-name { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--navy); }
+    .photo-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tag-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .chip {
+      background: var(--cream); border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 20px; padding: 4px 12px; font-size: 11px; color: var(--muted);
+    }
+    .floating-badge {
+      position: absolute; background: #fff; border-radius: 16px;
+      padding: 10px 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; color: var(--navy);
+    }
+    .badge-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .badge1 { top: -16px; right: -16px; }
+    .badge1 .badge-icon { background: #FFF0EB; }
+    .badge2 { bottom: -16px; left: -16px; }
+    .badge2 .badge-icon { background: #EBF5EF; }
+
+    /* ── Stats ── */
+    .stats {
+      background: #fff; border-radius: 24px; padding: 32px 48px;
+      margin: 60px auto; max-width: 1004px;
+      display: flex; box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+    .stat { flex: 1; text-align: center; padding: 0 24px; border-right: 1px solid rgba(0,0,0,0.06); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 600; color: var(--warm); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* ── Works ── */
+    .works { padding: 0 48px 80px; max-width: 1100px; margin: 0 auto; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .section-title { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; color: var(--navy); }
+    .section-link { font-size: 13px; color: var(--warm); text-decoration: none; font-weight: 500; }
+    .section-link:hover { text-decoration: underline; }
+    .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .work-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform .3s, box-shadow .3s; cursor: pointer; text-decoration: none;
+    }
+    .work-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+    .work-thumb { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .work-thumb.c1 { background: linear-gradient(135deg, #FFE4D6, #FFB8A0); }
+    .work-thumb.c2 { background: linear-gradient(135deg, #D6F0E4, #A0DFBF); }
+    .work-thumb.c3 { background: linear-gradient(135deg, #D6E4FF, #A0BFFF); }
+    .work-body { padding: 18px; }
+    .work-cat { font-size: 10px; font-weight: 500; color: var(--warm); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+    .work-title { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; color: var(--navy); }
+    .work-desc { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+    /* ── Skills ── */
+    .skills-section {
+      background: var(--navy); border-radius: 28px;
+      margin: 0 auto 80px; padding: 56px; max-width: 1004px;
+    }
+    .skills-title { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; color: #fff; margin-bottom: 36px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .skill-item {
+      background: rgba(255,255,255,0.07); border-radius: 16px; padding: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .skill-icon { font-size: 26px; margin-bottom: 10px; }
+    .skill-name { font-size: 13px; font-weight: 500; color: #fff; margin-bottom: 8px; }
+    .skill-bar { height: 3px; background: rgba(255,255,255,0.15); border-radius: 2px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--warm), var(--warm2)); }
+
+    /* ── Contact ── */
+    .contact { max-width: 1004px; margin: 0 auto 80px; padding: 0 48px; text-align: center; }
+    .contact-inner {
+      background: #fff; border-radius: 28px; padding: 64px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+    .contact-title { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 300; color: var(--navy); margin-bottom: 16px; }
+    .contact-desc { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 36px; }
+    .contact-email {
+      display: inline-block; font-size: 18px; color: var(--warm);
+      text-decoration: none; font-weight: 500; border-bottom: 2px solid rgba(255,107,74,0.3);
+      padding-bottom: 2px; transition: border-color .2s;
+    }
+    .contact-email:hover { border-color: var(--warm); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center; padding: 32px 48px;
+      color: var(--muted); font-size: 13px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    footer a { color: var(--warm); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .hero-left { animation: fadeUp .8s ease both; }
+    .hero-visual { animation: fadeUp .8s ease .15s both; }
+    .stats { animation: fadeUp .8s ease .25s both; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 60px 24px 40px; gap: 40px; }
+      h1 { font-size: 40px; }
+      .hero-visual { display: none; }
+      .stats { flex-direction: column; gap: 20px; padding: 24px; margin: 40px 24px; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0 0 20px; }
+      .stat:last-child { border-bottom: none; padding-bottom: 0; }
+      .works { padding: 0 24px 60px; }
+      .works-grid { grid-template-columns: 1fr; }
+      .skills-section { margin: 0 24px 60px; padding: 36px 24px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact { padding: 0 24px; margin-bottom: 60px; }
+      .contact-inner { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#">Yuki Tanaka</a>
+    <ul class="nav-links">
+      <li><a href="#works">Works</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">お仕事のご依頼</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-label"><span class="dot"></span>デザイナー・横浜在住</div>
+      <h1>心を動かす<br>デザインを<br><em>つくります。</em></h1>
+      <p class="hero-desc">UI/UXからブランディングまで、使いやすくて美しいデザインで、あなたのビジョンを形にします。</p>
+      <div class="hero-btns">
+        <a href="#works" class="btn-primary">作品を見る</a>
+        <a href="#contact" class="btn-secondary">お問い合わせ</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="photo-card">
+        <div class="photo-placeholder">🎨</div>
+        <div class="photo-name">Yuki Tanaka</div>
+        <div class="photo-role">UI/UX Designer</div>
+        <div class="tag-chips">
+          <span class="chip">Figma</span>
+          <span class="chip">Illustration</span>
+          <span class="chip">Branding</span>
+        </div>
+      </div>
+      <div class="floating-badge badge1">
+        <div class="badge-icon">⭐</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;">4.9</div>
+          <div style="font-size:10px;color:var(--muted);">クライアント評価</div>
+        </div>
+      </div>
+      <div class="floating-badge badge2">
+        <div class="badge-icon">✅</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;">受注中</div>
+          <div style="font-size:10px;color:var(--muted);">お気軽にどうぞ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">48+</div><div class="stat-label">完成プロジェクト</div></div>
+    <div class="stat"><div class="stat-num">5年</div><div class="stat-label">デザイン経験</div></div>
+    <div class="stat"><div class="stat-num">32</div><div class="stat-label">リピートクライアント</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">受賞・掲載</div></div>
+  </div>
+
+  <section class="works" id="works">
+    <div class="section-header">
+      <div class="section-title">最近の作品</div>
+      <a href="#" class="section-link">すべて見る →</a>
+    </div>
+    <div class="works-grid">
+      <a class="work-card" href="#">
+        <div class="work-thumb c1">🛍</div>
+        <div class="work-body">
+          <div class="work-cat">UI/UX Design</div>
+          <div class="work-title">ECサイトリデザイン</div>
+          <div class="work-desc">購買率32%向上を達成したショッピング体験の再設計</div>
+        </div>
+      </a>
+      <a class="work-card" href="#">
+        <div class="work-thumb c2">🌿</div>
+        <div class="work-body">
+          <div class="work-cat">Branding</div>
+          <div class="work-title">カフェブランド構築</div>
+          <div class="work-desc">ロゴ・パッケージ・SNSまで一貫したブランドイメージ</div>
+        </div>
+      </a>
+      <a class="work-card" href="#">
+        <div class="work-thumb c3">📱</div>
+        <div class="work-body">
+          <div class="work-cat">App Design</div>
+          <div class="work-title">健康管理アプリ</div>
+          <div class="work-desc">シンプルで続けやすい習慣トラッキングのUXデザイン</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="skills-section" id="skills">
+    <div class="skills-title">スキル & ツール</div>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Figma</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">✏️</div>
+        <div class="skill-name">Illustration</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">HTML/CSS</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📸</div>
+        <div class="skill-name">Photography</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-title">一緒に作りましょう</div>
+      <p class="contact-desc">新しいプロジェクト、コラボレーション、<br>お仕事のご依頼はお気軽にどうぞ。</p>
+      <a href="mailto:hello@yukitanaka.design" class="contact-email">hello@yukitanaka.design</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Yuki Tanaka &nbsp;—&nbsp;
+    <a href="https://github.com/yukitanaka" target="_blank">GitHub</a> ·
+    <a href="https://twitter.com/yukitanaka" target="_blank">Twitter</a> ·
+    <a href="https://dribbble.com/yukitanaka" target="_blank">Dribbble</a>
+  </footer>
+
+</body>
+</html>
